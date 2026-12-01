@@ -8,7 +8,7 @@
 
 [![Volumes](https://img.shields.io/badge/volumes-5-1f5c3d?style=flat-square)](#the-course)
 [![Guides](https://img.shields.io/badge/picture%20guides-5-8a5a12?style=flat-square)](#the-picture-guides)
-[![Pages](https://img.shields.io/badge/pages-584-1d4a80?style=flat-square)](#all-twelve-pdfs)
+[![Pages](https://img.shields.io/badge/pages-591-1d4a80?style=flat-square)](#all-twelve-pdfs)
 [![Words](https://img.shields.io/badge/words-4,100-6a2a5c?style=flat-square)](#all-twelve-pdfs)
 [![Free](https://img.shields.io/badge/pdf-free-8a2c2c?style=flat-square)](#)
 
@@ -29,7 +29,7 @@
 <td align="center" width="20%"><a href="docs/books/kannada-volume-1-a1.pdf"><img src="docs/covers/v1.jpg" width="152" alt="Volume One"><br><sub><b>Volume One</b><br>85 pages · 3.5 MB</sub></a></td>
 <td align="center" width="20%"><a href="docs/books/kannada-volume-2-a2.pdf"><img src="docs/covers/v2.jpg" width="152" alt="Volume Two"><br><sub><b>Volume Two</b><br>96 pages · 3.5 MB</sub></a></td>
 <td align="center" width="20%"><a href="docs/books/kannada-volume-3-b1.pdf"><img src="docs/covers/v3.jpg" width="152" alt="Volume Three"><br><sub><b>Volume Three</b><br>105 pages · 3.5 MB</sub></a></td>
-<td align="center" width="20%"><a href="docs/books/kannada-volume-4-b2.pdf"><img src="docs/covers/v4.jpg" width="152" alt="Volume Four"><br><sub><b>Volume Four</b><br>95 pages · 3.0 MB</sub></a></td>
+<td align="center" width="20%"><a href="docs/books/kannada-volume-4-b2.pdf"><img src="docs/covers/v4.jpg" width="152" alt="Volume Four"><br><sub><b>Volume Four</b><br>102 pages · 3.1 MB</sub></a></td>
 <td align="center" width="20%"><a href="docs/books/kannada-volume-5-c1.pdf"><img src="docs/covers/v5.jpg" width="152" alt="Volume Five"><br><sub><b>Volume Five</b><br>117 pages · 4.5 MB</sub></a></td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ and a glossary of every word it prints.</sub>
 | **Volume One** | Course · A1 | 85 | 3.5 MB | [PDF](docs/books/kannada-volume-1-a1.pdf) |
 | **Volume Two** | Course · A2 | 96 | 3.5 MB | [PDF](docs/books/kannada-volume-2-a2.pdf) |
 | **Volume Three** | Course · B1 | 105 | 3.5 MB | [PDF](docs/books/kannada-volume-3-b1.pdf) |
-| **Volume Four** | Course · B2 | 95 | 3.0 MB | [PDF](docs/books/kannada-volume-4-b2.pdf) |
+| **Volume Four** | Course · B2 | 102 | 3.1 MB | [PDF](docs/books/kannada-volume-4-b2.pdf) |
 | **Volume Five** | Course · C1 | 117 | 4.5 MB | [PDF](docs/books/kannada-volume-5-c1.pdf) |
 | **First Words** | Picture guide · 01 | 15 | 2.0 MB | [PDF](docs/books/guide-01-first-words.pdf) |
 | **The Market** | Picture guide · 02 | 16 | 3.1 MB | [PDF](docs/books/guide-02-the-market.pdf) |
