@@ -8,7 +8,10 @@
 <meta name="theme-color" content="#f4f1ea">
 <meta property="og:title" content="Kannada Library">
 <meta property="og:description" content="Five volumes and five picture guides. Every word translated.">
-<meta property="og:image" content="covers/v1.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhinav-prabhakar.github.io/KannadaLibrary/">
+<meta property="og:image" content="https://abhinav-prabhakar.github.io/KannadaLibrary/covers/v1.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
@@ -185,6 +188,8 @@ svg{ width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.6; st
   position:absolute; left:0; top:0; width:var(--w); height:var(--h);
   transform-style:preserve-3d; will-change:transform; cursor:pointer;
 }
+.book:focus{ outline:none; }
+.book:focus-visible .cv{ outline:2px solid var(--ink); outline-offset:3px; }
 .b3d{ position:absolute; inset:0; transform-style:preserve-3d; }
 .face{
   position:absolute; top:50%; left:50%; margin-left:calc(var(--w) / -2); margin-top:calc(var(--h) / -2);
@@ -580,7 +585,7 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
     "level": "01",
     "author": "Abhinav Prabhakar",
     "year": 2026,
-    "note": "Hello, thank you, yes, no, water, how much: the first hour in the city, in twenty-four pictured words and six phrases that do most of the work.",
+    "note": "Hello, thank you, yes, no, water, how much: the first hour in the city, in twenty-four pictured words and twelve sentences that do most of the work.",
     "blurb": "The first hour. Twenty-four words, every one pictured.",
     "pages": 15,
     "words": "128",
@@ -826,6 +831,10 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
       el.style.setProperty('--ep', b.ep);
       el.style.setProperty('--ac', b.ac);
       el.style.opacity = '0';
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label',
+        `${b.short} — ${b.cat}${b.level ? ' ' + b.level : ''}, ${b.pages} pages, ${b.mb} MB`);
       el.innerHTML = `
         <div class="b3d">
           <div class="face front">
@@ -863,6 +872,11 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
       books.push(b0);
       el.addEventListener('pointerenter', () => { if (ui.focus < 0 && ui.dragging < 0) ui.hover = i; });
       el.addEventListener('pointerleave', () => { if (ui.hover === i) ui.hover = -1; });
+      el.addEventListener('focus', () => { if (ui.focus < 0) ui.hover = i; });
+      el.addEventListener('blur', () => { if (ui.hover === i) ui.hover = -1; });
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFocus(i); }
+      });
     });
   }
 
@@ -1136,7 +1150,7 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
     $('#pAuthor').textContent = d.author;
     $('#pMeta').innerHTML = `
       <div><b>${d.pages}</b>pages</div>
-      <div><b>${d.words}</b>words</div>
+      <div><b>${d.words}</b>${d.cat === 'Picture guide' ? 'glossed' : 'words'}</div>
       <div><b>${d.mb} MB</b>PDF · free</div>`;
     $('#pNote').textContent = d.note;
     $('#pRead').href = d.pdf;
@@ -1145,15 +1159,17 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
     $('#pShelf').classList.toggle('ok', onShelf);
     $('#pShelfTxt').textContent = onShelf ? 'On your shelf ✓' : 'Add to shelf';
     $('#pShelf').dataset.id = d.id;
-    setTimeout(() => { ui.focusOpen = true; }, 650);
+    setTimeout(() => { $('#pRead').focus({ preventScroll: true }); }, 700);
     if (ui.mode === 'grid') setMode('orbit', true);
     tip.classList.remove('on');
   }
   function closeFocus() {
     if (ui.focus < 0) return;
+    const back = books[ui.focus];
     ui.focus = -1; ui.focusOpen = false;
     document.body.classList.remove('focus');
     panel.hidden = true; $('#close').hidden = true; $('#pager').hidden = true;
+    if (back && document.activeElement !== document.body) back.el.focus({ preventScroll: true });
   }
   function step2(dir) {
     const list = activeList();
@@ -1244,7 +1260,7 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
     if (!s) return [];
     return books.filter(b => {
       const d = b.data;
-      return norm([d.short, d.title, d.author, d.cat, d.level].join(' ')).includes(s);
+      return norm([d.short, d.title, d.author, d.cat, d.level, d.kan].join(' ')).includes(s);
     }).slice(0, 6);
   }
   function mark(text, s) {

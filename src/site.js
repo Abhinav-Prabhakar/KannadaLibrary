@@ -103,6 +103,10 @@
       el.style.setProperty('--ep', b.ep);
       el.style.setProperty('--ac', b.ac);
       el.style.opacity = '0';
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label',
+        `${b.short} — ${b.cat}${b.level ? ' ' + b.level : ''}, ${b.pages} pages, ${b.mb} MB`);
       el.innerHTML = `
         <div class="b3d">
           <div class="face front">
@@ -140,6 +144,11 @@
       books.push(b0);
       el.addEventListener('pointerenter', () => { if (ui.focus < 0 && ui.dragging < 0) ui.hover = i; });
       el.addEventListener('pointerleave', () => { if (ui.hover === i) ui.hover = -1; });
+      el.addEventListener('focus', () => { if (ui.focus < 0) ui.hover = i; });
+      el.addEventListener('blur', () => { if (ui.hover === i) ui.hover = -1; });
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFocus(i); }
+      });
     });
   }
 
@@ -413,7 +422,7 @@
     $('#pAuthor').textContent = d.author;
     $('#pMeta').innerHTML = `
       <div><b>${d.pages}</b>pages</div>
-      <div><b>${d.words}</b>words</div>
+      <div><b>${d.words}</b>${d.cat === 'Picture guide' ? 'glossed' : 'words'}</div>
       <div><b>${d.mb} MB</b>PDF · free</div>`;
     $('#pNote').textContent = d.note;
     $('#pRead').href = d.pdf;
@@ -422,15 +431,17 @@
     $('#pShelf').classList.toggle('ok', onShelf);
     $('#pShelfTxt').textContent = onShelf ? 'On your shelf ✓' : 'Add to shelf';
     $('#pShelf').dataset.id = d.id;
-    setTimeout(() => { ui.focusOpen = true; }, 650);
+    setTimeout(() => { $('#pRead').focus({ preventScroll: true }); }, 700);
     if (ui.mode === 'grid') setMode('orbit', true);
     tip.classList.remove('on');
   }
   function closeFocus() {
     if (ui.focus < 0) return;
+    const back = books[ui.focus];
     ui.focus = -1; ui.focusOpen = false;
     document.body.classList.remove('focus');
     panel.hidden = true; $('#close').hidden = true; $('#pager').hidden = true;
+    if (back && document.activeElement !== document.body) back.el.focus({ preventScroll: true });
   }
   function step2(dir) {
     const list = activeList();
@@ -521,7 +532,7 @@
     if (!s) return [];
     return books.filter(b => {
       const d = b.data;
-      return norm([d.short, d.title, d.author, d.cat, d.level].join(' ')).includes(s);
+      return norm([d.short, d.title, d.author, d.cat, d.level, d.kan].join(' ')).includes(s);
     }).slice(0, 6);
   }
   function mark(text, s) {
