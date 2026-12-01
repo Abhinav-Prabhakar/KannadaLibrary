@@ -171,6 +171,10 @@ svg{ width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.6; st
 .cta:hover{ transform:translateY(-1px); }
 .cta:hover svg{ transform:rotate(-45deg); }
 .cta.sm{ height:40px; padding:0 18px; font-size:12px; }
+.cta:focus-visible, .ghost:focus-visible, .chip:focus-visible, .pill:focus-visible,
+.switch button:focus-visible, .close:focus-visible, .pager button:focus-visible{
+  outline:2px solid var(--ink); outline-offset:3px;
+}
 
 .chips{ display:flex; gap:7px; flex-wrap:wrap; justify-content:center; }
 .chip{
@@ -875,7 +879,7 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
       el.addEventListener('focus', () => { if (ui.focus < 0) ui.hover = i; });
       el.addEventListener('blur', () => { if (ui.hover === i) ui.hover = -1; });
       el.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFocus(i); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFocus(i, true); }
       });
     });
   }
@@ -1138,7 +1142,7 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
 
   /* ───────────────────────────── focus ───────────────────────────── */
   const panel = $('#panel');
-  function openFocus(i) {
+  function openFocus(i, byKeyboard) {
     if (ui.focus === i) return;
     ui.focus = i; ui.focusOpen = false;
     document.body.classList.add('focus');
@@ -1159,7 +1163,7 @@ body.focus .count, body.focus .hint, body.focus .switch{ opacity:0; transition:o
     $('#pShelf').classList.toggle('ok', onShelf);
     $('#pShelfTxt').textContent = onShelf ? 'On your shelf ✓' : 'Add to shelf';
     $('#pShelf').dataset.id = d.id;
-    setTimeout(() => { $('#pRead').focus({ preventScroll: true }); }, 700);
+    if (byKeyboard) setTimeout(() => { $('#pRead').focus({ preventScroll: true }); }, 700);
     if (ui.mode === 'grid') setMode('orbit', true);
     tip.classList.remove('on');
   }

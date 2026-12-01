@@ -147,7 +147,7 @@
       el.addEventListener('focus', () => { if (ui.focus < 0) ui.hover = i; });
       el.addEventListener('blur', () => { if (ui.hover === i) ui.hover = -1; });
       el.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFocus(i); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFocus(i, true); }
       });
     });
   }
@@ -410,7 +410,7 @@
 
   /* ───────────────────────────── focus ───────────────────────────── */
   const panel = $('#panel');
-  function openFocus(i) {
+  function openFocus(i, byKeyboard) {
     if (ui.focus === i) return;
     ui.focus = i; ui.focusOpen = false;
     document.body.classList.add('focus');
@@ -431,7 +431,7 @@
     $('#pShelf').classList.toggle('ok', onShelf);
     $('#pShelfTxt').textContent = onShelf ? 'On your shelf ✓' : 'Add to shelf';
     $('#pShelf').dataset.id = d.id;
-    setTimeout(() => { $('#pRead').focus({ preventScroll: true }); }, 700);
+    if (byKeyboard) setTimeout(() => { $('#pRead').focus({ preventScroll: true }); }, 700);
     if (ui.mode === 'grid') setMode('orbit', true);
     tip.classList.remove('on');
   }
