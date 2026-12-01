@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kannada Library — five volumes, five picture guides</title>
+<meta name="description" content="A five-volume Kannada course and five picture guides to the Kannada spoken in Bangalore. Every word translated, every page printable, all free.">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:title" content="Kannada Library">
+<meta property="og:description" content="Five volumes and five picture guides. Every word translated.">
+<meta property="og:image" content="covers/v1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<div id="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="count" id="count"><b>12 books</b> · 4,050 distinct words</div>
+
+  <a class="mark" href="#top" aria-label="Kannada Library">
+    <span>Kannada</span><span>Library</span>
+  </a>
+
+  <div class="searchwrap">
+    <div class="search" id="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg>
+      <input id="q" type="text" placeholder="Search 12 books, levels, words" autocomplete="off" spellcheck="false" aria-label="Search books">
+      <kbd>/</kbd>
+    </div>
+    <div class="results" id="results" hidden></div>
+  </div>
+
+  <button class="pill shelf-btn" id="shelfBtn" aria-expanded="false">
+    My Shelf <span class="pillnum" id="shelfNum">0</span>
+  </button>
+  <div class="shelf-dd" id="shelfDd" hidden></div>
+</header>
+
+<main class="hero" id="top">
+  <h1 class="head" id="headline">
+    <span class="mask"><span>One shelf for</span></span>
+    <span class="mask"><span>every <span class="mini" id="mini" title="Shuffle the shelf">
+      <span class="mini3d" id="mini3d"></span>
+    </span> Kannada word.</span></span>
+  </h1>
+  <p class="sub">Five volumes from first letters to the literary register, and five picture guides for the
+  market, the street, the tiffin counter and the day something goes wrong.</p>
+
+  <div class="ctarow">
+    <button class="cta" id="cta">View Collections <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></button>
+    <div class="chips" id="chips"></div>
+  </div>
+</main>
+
+<div id="stage" aria-hidden="false"></div>
+
+<div class="corner bl">
+  <span class="hint">Drag to throw · Scroll to spin · Click to open</span>
+</div>
+
+<div class="corner br">
+  <div class="switch" id="switch" role="group" aria-label="Layout">
+    <button class="on" data-mode="orbit">Orbit</button>
+    <button data-mode="grid">Grid</button>
+  </div>
+</div>
+
+<button class="close" id="close" hidden aria-label="Close">
+  <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+</button>
+<div class="pager" id="pager" hidden>
+  <button id="prev" aria-label="Previous"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button id="next" aria-label="Next"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+</div>
+
+<aside class="panel" id="panel" hidden>
+  <div class="p-cat"><span id="pCat"></span><span class="dot">·</span><span id="pYear"></span></div>
+  <h2 id="pTitle"></h2>
+  <div class="p-by">by <span id="pAuthor"></span></div>
+  <div class="p-meta" id="pMeta"></div>
+  <p class="p-note" id="pNote"></p>
+  <div class="p-acts">
+    <a class="cta sm" id="pRead" target="_blank" rel="noopener">Read the PDF <svg viewBox="0 0 16 16"><path d="M3 13 13 3M6 3h7v7"/></svg></a>
+    <a class="ghost" id="pDl" download>Download <svg viewBox="0 0 16 16"><path d="M8 3v8M4.5 7.5 8 11l3.5-3.5M3 13h10"/></svg></a>
+    <button class="ghost" id="pShelf"><span id="pShelfTxt">Add to shelf</span></button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="site.js"></script>
+</body>
+</html>
